@@ -1,11 +1,19 @@
 import 'package:flutter/material.dart';
 
 void main() {
-  runApp(const MyApp());
+  runApp(MyApp());
 }
 
 class MyApp extends StatelessWidget {
-  const MyApp({super.key});
+  MyApp({super.key});
+
+  List name = ['Yolanda', 'Naza', 'Ise', 'Zama', 'Mpenge'];
+
+  int tapped = 0;
+  void onTapped() {
+    print('user Tappped $tapped Times');
+    tapped++;
+  }
 
   // This widget is the root of your application.
   @override
@@ -24,7 +32,7 @@ class MyApp extends StatelessWidget {
           actions: [
             IconButton(
               onPressed: () {},
-              icon: Icon(Icons.add),
+              icon: Icon(Icons.search),
               color: Colors.white,
             ),
             IconButton(
@@ -54,6 +62,81 @@ class MyApp extends StatelessWidget {
         //   ),
         // ),
         body: Center(
+          child: GestureDetector(
+            onTap: onTapped,
+            child: Container(
+              height: 150,
+              width: 150,
+              decoration: BoxDecoration(
+                color: Colors.deepPurpleAccent,
+                borderRadius: BorderRadius.circular(30),
+              ),
+              child: Center(child: Text('Yolanda')),
+            ),
+          ),
+        ),
+      ),
+
+      /*
+      Center(
+          child: Stack(
+            //alignment: AlignmentDirectional.center,
+            clipBehavior: Clip.hardEdge,
+            children: [
+              Container(
+                height: 300,
+                width: 300,
+                color: Colors.deepPurpleAccent,
+              ),
+              Container(
+                height: 200,
+                width: 200,
+                color: Colors.deepPurpleAccent[100],
+              ),
+              Container(height: 100, width: 100, color: Colors.deepPurple[300]),
+            ],
+          ),
+        ),
+      
+      */
+
+      /*
+       GridView.builder(
+              itemCount: 20,
+              gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                crossAxisCount: 5,
+              ),
+              itemBuilder: (context, index) => Container(
+                color: Colors.deepPurple,
+                margin: EdgeInsets.all(4),
+              ),
+            )
+      */
+
+      /**
+     * ListBuiler
+     * body: ListView.builder(
+          itemCount: name.length,
+          itemBuilder: (context, index) => ListTile(title: Text(name[index])),
+        ),
+     */
+
+      /*
+      **** Normal List View
+      ListView(
+          children: [
+            Container(height: 350, color: Colors.deepPurpleAccent),
+            Container(height: 350, color: Colors.deepPurpleAccent[100]),
+            Container(height: 350, color: Colors.deepPurple[300]),
+            Container(
+              height: 350,
+              color: const Color.fromARGB(255, 75, 45, 125),
+            ),
+          ],
+        ),
+      */
+
+      /*Center(
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             crossAxisAlignment: CrossAxisAlignment.end,
@@ -67,7 +150,7 @@ class MyApp extends StatelessWidget {
                 ),
               ),
               Expanded(
-                flex: 3,
+                flex: 1,
                 child: Container(
                   // height: 200,
                   // width: 200,
@@ -77,8 +160,7 @@ class MyApp extends StatelessWidget {
               Expanded(child: Container(color: Colors.deepPurple[300])),
             ],
           ),
-        ),
-      ),
+        )*/
     );
   }
 }
